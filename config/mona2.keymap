@@ -108,15 +108,14 @@
             label = "TO_LAYER_0";
         };
 
+        /* 以前は BT プロファイルの切り替えと同時に、OS 別のベースレイヤー
+           (0=WIN / 1=MAC) も切り替えていた。現在のキーマップは OS 共通で
+           レイヤー1 は NUMBER なので、レイヤー操作はやめてプロファイルの
+           切り替えだけにしている。 */
         BT0: BT0 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings =
-                <&tog_off 0 &tog_off 1>,
-                <&macro_wait_time 200>,
-                <&bt BT_SEL 0>,
-                <&macro_wait_time 500>,
-                <&tog_on 0>;
+            bindings = <&bt BT_SEL 0>;
 
             label = "BT0";
         };
@@ -124,12 +123,7 @@
         BT1: BT1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings =
-                <&tog_off 0 &tog_off 1>,
-                <&macro_wait_time 200>,
-                <&bt BT_SEL 1>,
-                <&macro_wait_time 500>,
-                <&tog_on 1>;
+            bindings = <&bt BT_SEL 1>;
 
             label = "BT1";
         };
@@ -340,8 +334,9 @@
             >;
         };
 
-        off_layer {
-            display-name = "OFF";
+        /* 現在は使っていないレイヤー。 */
+        unused_1_layer {
+            display-name = "UNUSED 1";
             bindings = <
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
@@ -350,8 +345,9 @@
             >;
         };
 
-        off_layer_2 {
-            display-name = "OFF";
+        /* 現在は使っていないレイヤー (旧 BLE レイヤーの内容が残っている)。 */
+        unused_2_layer {
+            display-name = "UNUSED 2";
             bindings = <
 &kp F1  &kp F2  &kp F3  &kp F4  &kp F5                          &BT0         &BT1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &kp F6  &kp F7  &kp F8  &kp F9  &trans            &out OUT_TOG  &trans       &trans  &trans        &trans        &studio_unlock
